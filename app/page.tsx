@@ -1,66 +1,62 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link'
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div style={{ textAlign: 'center', paddingTop: '6rem' }}>
+      <div className="animate-slide-up">
+        <h1 style={{
+          fontSize: '4rem',
+          fontWeight: '900',
+          marginBottom: '1.5rem',
+          letterSpacing: '-0.05em',
+          lineHeight: '1.1'
+        }}>
+          Simplicity is the <br />
+          <span style={{ color: 'hsl(var(--primary))' }}>Ultimate Sophistication.</span>
+        </h1>
+        <p style={{
+          fontSize: '1.35rem',
+          color: 'hsl(var(--muted-foreground))',
+          marginBottom: '3rem',
+          maxWidth: '600px',
+          marginLeft: 'auto',
+          marginRight: 'auto',
+          lineHeight: '1.6'
+        }}>
+          GCGC Board provides a calm, focused environment for your thoughts.
+          Built with speed and aesthetics in mind.
+        </p>
+
+        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+          <Link href="/articles" className="btn animate-scale-in delay-200" style={{ fontSize: '1.1rem', height: '3.5rem', padding: '0 2.5rem' }}>
+            Start Reading
+          </Link>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
+
+      {/* Abstract decorative elements */}
+      <div style={{
+        position: 'absolute',
+        top: '20%',
+        left: '10%',
+        width: '300px',
+        height: '300px',
+        background: 'radial-gradient(circle, hsl(var(--primary) / 0.1) 0%, transparent 70%)',
+        filter: 'blur(40px)',
+        zIndex: -1,
+        animation: 'fadeIn 2s ease-out'
+      }}></div>
+      <div style={{
+        position: 'absolute',
+        bottom: '10%',
+        right: '10%',
+        width: '400px',
+        height: '400px',
+        background: 'radial-gradient(circle, hsl(var(--primary) / 0.05) 0%, transparent 70%)',
+        filter: 'blur(60px)',
+        zIndex: -1,
+        animation: 'fadeIn 2s ease-out 0.5s backwards'
+      }}></div>
     </div>
-  );
+  )
 }
